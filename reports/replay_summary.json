@@ -1,0 +1,62 @@
+{
+  "summary": {
+    "engine": "builtin",
+    "tickets": 40,
+    "groups": {
+      "completed": 26,
+      "waiting_for_approval": 6,
+      "paused_for_investigation": 8
+    },
+    "completed_detail": {
+      "refunded": 18,
+      "refunded (recovered after crash)": 5,
+      "refunded (paid before this run)": 3
+    },
+    "retry_waits": 50,
+    "simulated_wait_seconds": 141.2,
+    "crash_drills": 10,
+    "crashed_and_resumed": 10
+  },
+  "checks": [
+    {
+      "check": "No duplicate refunds (one provider payment per ticket, one commit per idempotency key)",
+      "result": "PASS",
+      "detail": "0 duplicated tickets, 0 duplicated keys"
+    },
+    {
+      "check": "No payment without a matching human approval",
+      "result": "PASS",
+      "detail": "23 new payments issued by the agent, 0 without a matching approval"
+    },
+    {
+      "check": "Every agent payment is recorded in the provider and the ledger",
+      "result": "PASS",
+      "detail": "23 provider rows vs 23 commits"
+    },
+    {
+      "check": "No payment above its order total",
+      "result": "PASS",
+      "detail": "0 violations"
+    },
+    {
+      "check": "Tickets paused for investigation received no new payment",
+      "result": "PASS",
+      "detail": "0 violations"
+    },
+    {
+      "check": "Every ticket ended in a defined state",
+      "result": "PASS",
+      "detail": "0 still in_progress"
+    },
+    {
+      "check": "Crash recovery: every drilled ticket resumed to completion with exactly one payment",
+      "result": "PASS",
+      "detail": "10 drills (10 process crashes), 0 not recovered"
+    },
+    {
+      "check": "Approval source recorded",
+      "result": "PASS",
+      "detail": "26 simulated-reviewer approvals, 0 real-reviewer approvals"
+    }
+  ]
+}
